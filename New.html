@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Link</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: cursive;
+  text-align: center;
+  background: linear-gradient(45deg, red, pink, purple, orange);
+  background-size: 400% 400%;
+  animation: bg 8s infinite alternate;
+}
+
+@keyframes bg {
+  0% {background-position: left;}
+  100% {background-position: right;}
+}
+
+button {
+  margin-top: 40vh;
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+}
+
+#loveText {
+  display: none;
+  font-size: 40px;
+  color: white;
+  margin-top: 20px;
+}
+
+.heart, .flower {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity:1;}
+  100% {transform: translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="showLove()">Click Me 💖</button>
+
+<div id="loveText">i love you anu 😘</div>
+
+<script>
+function showLove() {
+  document.getElementById("loveText").style.display = "block";
+
+  for(let i=0;i<40;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (20+Math.random()*30)+"px";
+    heart.style.animationDuration = (3+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+  }
+
+  for(let i=0;i<30;i++){
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random()*100+"vw";
+    flower.style.fontSize = (20+Math.random()*30)+"px";
+    flower.style.animationDuration = (4+Math.random()*5)+"s";
+    document.body.appendChild(flower);
+  }
+}
+</script>
+
+</body>
+</html>
